@@ -4,14 +4,14 @@
 
 ## 1. إعداد Firebase
 
-1. افتحي https://console.firebase.google.com/ وأنشئي مشروعًا جديدًا باسم CongressVideoAwards (أو أي اسم متاح).
-2. في Project overview أضيفي Web app باستخدام علامة </>. لا يلزم Firebase Hosting.
-3. انسخي قيم `firebaseConfig` من إعدادات التطبيق إلى ملف `firebase-config.js`، مع إبقاء `export const firebaseConfig =` في بدايته. لا تضعي service account key أو كلمة مرور في الملف.
+1. افتحي https://console.firebase.google.com/ واختاري مشروع congressvideoawards الموجود بالفعل.
+2. تم إدخال إعدادات Web app التي أرسلتِها. لا يلزم Firebase Hosting.
+3. ملف `firebase-config.js` جاهز، ولا يحتاج إلى تعديل. لا تضعي service account key أو كلمة مرور في الملف.
 4. من Build > Authentication > Get started > Sign-in method فعّلي Anonymous و Email/Password. من Users أضيفي حساب المنظم ببريد إلكتروني وكلمة مرور قوية، ثم انسخي UID الخاص به.
 5. من Build > Firestore Database > Create database أنشئي قاعدة البيانات (Standard / production mode، إن ظهرت الخيارات).
 6. في Firestore > Rules استبدلي القواعد الحالية بمحتوى `firestore.rules` بالكامل ثم Publish. استخدمي مشروعًا مستقلاً، ولا تستبدلي قواعد مشروع SpeakerPulse.
 7. في Firestore > Data أنشئي Collection باسم `admins` ثم Document ID يساوي UID المنظم بالضبط. أضيفي field باسم `role` ونوع string وقيمة `organizer`. هذه الوثيقة تمنح الحساب صلاحية الإدارة. لا تستخدمي Auto-ID.
-8. في Authentication > Settings > Authorized domains أضيفي نطاق GitHub Pages مثل `YOUR-USERNAME.github.io` إذا لم يكن موجودًا. لا تضيفي اسم المستودع أو https.
+8. في Authentication > Settings > Authorized domains أضيفي نطاق GitHub Pages مثل `nursesphare.github.io` إذا لم يكن موجودًا. لا تضيفي اسم المستودع أو https.
 
 ## 2. GitHub Pages
 
@@ -40,6 +40,6 @@
 
 ## حدود مهمة
 
-الموقع يمنع تكرار التصويت لكل Firebase UID في الجولة نفسها، وليس لكل إنسان؛ مسح بيانات المتصفح، التصفح الخاص أو جهاز آخر يمكن أن ينشئ UID آخر. إذا كانت المسابقة تتطلب صوتًا واحدًا لكل شخص بشكل صارم، أضيفي رموز دخول فريدة أو تسجيلًا موثقًا مع قائمة حضور. النتائج يحسبها حساب المنظم المخول ثم ينشر الإطارات التراكمية؛ الجمهور لا يملك صلاحية كتابة النتائج. لا توجد Cloud Functions، ولا تحقق مستقل من نتيجة المنظم على الخادم. لم يتم اختبار المشروع مع قاعدة بياناتك لأن بياناتها لم تقدم بعد. يلزم اختبار ميداني قبل اعتماد الموقع.
+الموقع يمنع تكرار التصويت لكل Firebase UID في الجولة نفسها، وليس لكل إنسان؛ مسح بيانات المتصفح، التصفح الخاص أو جهاز آخر يمكن أن ينشئ UID آخر. إذا كانت المسابقة تتطلب صوتًا واحدًا لكل شخص بشكل صارم، أضيفي رموز دخول فريدة أو تسجيلًا موثقًا مع قائمة حضور. النتائج يحسبها حساب المنظم المخول ثم ينشر الإطارات التراكمية؛ الجمهور لا يملك صلاحية كتابة النتائج. لا توجد Cloud Functions، ولا تحقق مستقل من نتيجة المنظم على الخادم. تم إدخال إعدادات مشروعك، لكن لم يتم اختبار الاتصال الفعلي بقاعدة بياناتك أو التحقق من تفعيل الخدمات وصلاحيات الحساب. يلزم اختبار ميداني قبل اعتماد الموقع.
 
 المراجع الرسمية: https://firebase.google.com/docs/auth/web/anonymous-auth ، https://firebase.google.com/docs/firestore/security/get-started ، https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site

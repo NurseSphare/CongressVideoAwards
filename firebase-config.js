@@ -1,9 +1,10 @@
-// Replace this object with your own Firebase web app configuration.
+// Firebase web configuration for CongressVideoAwards.
 export const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyASuTApeft8rX1fJ0lKk-5FN8EG3igM5YA",
+  authDomain: "congressvideoawards.firebaseapp.com",
+  projectId: "congressvideoawards",
+  storageBucket: "congressvideoawards.firebasestorage.app",
+  messagingSenderId: "642936273768",
+  appId: "1:642936273768:web:cc57f48fa8c73c9232b4dd",
+  measurementId: "G-P3ZR0MBPH8"
 };
